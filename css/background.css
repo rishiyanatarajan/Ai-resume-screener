@@ -1,0 +1,10 @@
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.blob{position:absolute;width:55vmax;height:55vmax;filter:blur(90px);opacity:.38;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;animation:morph 18s ease-in-out infinite alternate}
+.b1{background:var(--a);top:-20vmax;left:-10vmax}
+.b2{background:var(--b);bottom:-25vmax;right:-12vmax;animation-delay:-6s}
+.b3{background:var(--c);top:35%;left:40%;width:30vmax;height:30vmax;animation-delay:-11s}
+.grid-floor{position:absolute;left:-50%;right:-50%;bottom:0;height:55%;background-image:linear-gradient(color-mix(in srgb,var(--b) 35%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--a) 35%,transparent) 1px,transparent 1px);background-size:60px 60px;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(transparent,#000);-webkit-mask-image:linear-gradient(transparent,#000);animation:floor 4s linear infinite}
+.noise{position:absolute;inset:0;opacity:.07;background-image:repeating-radial-gradient(circle at 17% 32%,#fff 0 1px,transparent 1px 4px)}
+@keyframes morph{50%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}100%{transform:translate(8vw,6vh) rotate(90deg) scale(1.15)}}
+@keyframes floor{to{background-position:0 60px}}

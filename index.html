@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="aurora">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HireLens AI · Resume Screening & Job Recommendation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Grotesk:wght@400;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/background.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="grid-floor"></div><canvas id="stars"></canvas><div class="noise"></div>
+</div>
+
+<header class="nav glass">
+  <div class="logo"><span class="logo-orb"></span>HireLens<em>AI</em></div>
+  <nav id="tabs">
+    <button class="tab active" data-tab="analyze">Analyze</button>
+    <button class="tab" data-tab="jobs">Jobs</button>
+    <button class="tab" data-tab="match">JD Match</button>
+    <button class="tab" data-tab="bulk">Bulk Screening</button>
+    <button class="tab" data-tab="letter">Cover Letter</button>
+    <button class="tab" data-tab="interview">Interview Prep</button>
+    <button class="tab" data-tab="history">History</button>
+  </nav>
+  <button id="themeBtn" class="btn ghost" title="Change theme">🎨 Theme</button>
+</header>
+
+<main>
+<section class="hero">
+  <p class="eyebrow">NLP powered · 100% in your browser</p>
+  <h1><span class="shine">Read between</span> <i>the lines</i> of every resume.</h1>
+  <p class="sub">Upload a resume to get an ATS score, skill map, job recommendations, a tailored cover letter and interview questions.</p>
+  <div class="marquee"><div id="marquee"></div></div>
+</section>
+
+<section id="analyze" class="panel active">
+  <div class="card glass">
+    <h2>Upload resume</h2>
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept=".pdf,.docx,.txt" hidden>
+      <span class="drop-icon">📄</span>
+      <b>Drop PDF, DOCX or TXT here</b><small>or click to browse</small>
+    </label>
+    <textarea id="resumeText" rows="9" placeholder="…or paste your resume text here"></textarea>
+    <div class="row">
+      <button id="analyzeBtn" class="btn primary">✨ Analyze Resume</button>
+      <button class="btn ghost" data-sample="0">Sample: Data Scientist</button>
+      <button class="btn ghost" data-sample="1">Sample: Web Developer</button>
+      <button id="clearBtn" class="btn ghost">Clear</button>
+    </div>
+  </div>
+  <div id="results" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="cols">
+      <div class="card glass center"><h3>ATS Score</h3><div id="gauge"></div><div id="breakdown"></div></div>
+      <div class="card glass center"><h3>Skill Radar</h3><div id="radar"></div></div>
+    </div>
+    <div class="cols">
+      <div class="card glass"><h3>Detected skills</h3><div id="skills"></div></div>
+      <div class="card glass"><h3>How to improve</h3><ul id="tips" class="tips"></ul></div>
+    </div>
+    <div class="card glass"><h3>Keyword cloud</h3><div id="cloud" class="cloud"></div></div>
+    <button class="btn ghost" onclick="window.print()">🖨 Print / Save report as PDF</button>
+  </div>
+</section>
+
+<section id="jobs" class="panel">
+  <div class="card glass row">
+    <input id="jobSearch" type="search" placeholder="Search roles or skills…">
+    <select id="jobCat"><option value="">All categories</option></select>
+    <label class="chk"><input type="checkbox" id="savedOnly"> Saved only</label>
+  </div>
+  <div id="jobList" class="job-grid"></div>
+</section>
+
+<section id="match" class="panel">
+  <div class="card glass">
+    <h2>Job description matcher</h2>
+    <textarea id="jdText" rows="9" placeholder="Paste a job description…"></textarea>
+    <button id="matchBtn" class="btn primary">🎯 Compare with my resume</button>
+  </div>
+  <div id="matchOut"></div>
+</section>
+
+<section id="bulk" class="panel">
+  <div class="card glass">
+    <h2>Recruiter mode: rank many resumes</h2>
+    <textarea id="bulkJd" rows="6" placeholder="Paste the job description…"></textarea>
+    <input id="bulkFiles" type="file" accept=".pdf,.docx,.txt" multiple>
+    <div class="row">
+      <button id="bulkBtn" class="btn primary">🏆 Rank candidates</button>
+      <button id="csvBtn" class="btn ghost" disabled>⬇ Export CSV</button>
+    </div>
+  </div>
+  <div id="bulkOut"></div>
+</section>
+
+<section id="letter" class="panel">
+  <div class="card glass row">
+    <input id="clCompany" placeholder="Company name">
+    <input id="clRole" placeholder="Job title">
+    <select id="clTone"><option value="formal">Formal</option><option value="warm">Warm</option><option value="bold">Bold</option></select>
+    <button id="clBtn" class="btn primary">✍ Write letter</button>
+    <button id="clCopy" class="btn ghost">Copy</button>
+  </div>
+  <article id="paper" class="paper" contenteditable="true">Analyze a resume, then press “Write letter”.</article>
+</section>
+
+<section id="interview" class="panel">
+  <div class="card glass"><h2>Interview prep</h2><p>Questions are built from the skills found in your resume.</p><div id="questions"></div></div>
+</section>
+
+<section id="history" class="panel">
+  <div class="card glass"><h2>Past analyses</h2><div id="histList"></div><button id="histClear" class="btn ghost">Clear history</button></div>
+</section>
+</main>
+
+<footer>Built with ❤ and classical NLP · Files never leave your browser</footer>
+<div id="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/nlp.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/background.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

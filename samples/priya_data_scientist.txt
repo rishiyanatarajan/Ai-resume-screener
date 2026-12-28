@@ -1,0 +1,15 @@
+Priya Sharma
+priya.sharma@example.com | +91 98765 43210 | github.com/priya-example | linkedin.com/in/priya-example
+SUMMARY
+Data scientist with 2 years of experience in machine learning and NLP.
+SKILLS
+Python, SQL, Pandas, NumPy, Scikit-learn, TensorFlow, NLP, Statistics, Tableau, Git, Communication
+EXPERIENCE
+Data Scientist, Demo Analytics, 2024 - 2026
+- Developed a churn model that improved retention by 18%.
+- Automated 12 weekly reports with Python, saving 10 hours.
+- Led a team of 3 to deploy a text classifier on AWS with Docker.
+PROJECTS
+Sentiment analysis of 50000 product reviews using deep learning.
+EDUCATION
+B.Tech Computer Science, 2024

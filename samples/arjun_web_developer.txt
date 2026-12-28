@@ -1,0 +1,11 @@
+Arjun Kumar
+arjun.k@example.com | 9000012345 | github.com/arjun-example
+OBJECTIVE
+Fresher looking for a frontend or full stack role.
+SKILLS
+HTML, CSS, JavaScript, React, Node.js, MongoDB, Bootstrap, Git, Figma, Teamwork
+PROJECTS
+- Built an e-commerce site with React and a REST API used by 200 students.
+- Designed a portfolio and improved load time by 40%.
+EDUCATION
+BCA, 2026
